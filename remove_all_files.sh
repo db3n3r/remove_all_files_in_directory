@@ -10,7 +10,7 @@ while read line; do
                 arquivo.txt)
                         echo "não remover";;
 
-                script.sh)
+                "$(basename "$0")")
                         echo "não remover";;
                 *)
                         rm "$line";
