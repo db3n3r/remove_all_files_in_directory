@@ -1,5 +1,16 @@
 #!/bin/bash
 
+echo "Pasta: $PWD"
+read -r -p "Apagar os arquivos desta pasta? [s/N] " resposta
+
+case $resposta in
+        [sS]|[sS][iI][mM])
+                ;;
+        *)
+                echo "Cancelado. Nada foi apagado."
+                exit 1;;
+esac
+
 # Só arquivos visíveis da pasta atual: pastas e arquivos ocultos ficam de fora.
 while IFS= read -r -d '' caminho; do
         arquivo=${caminho#./}
