@@ -1,20 +1,15 @@
 #!/bin/bash
 
-ls -F | grep -v '/$'>lista.txt
+# Só arquivos visíveis da pasta atual: pastas e arquivos ocultos ficam de fora.
+while IFS= read -r -d '' caminho; do
+        arquivo=${caminho#./}
 
-
-while read line; do
-
-        case $line in
-
+        case $arquivo in
                 arquivo.txt)
                         echo "não remover";;
-
                 "$(basename "$0")")
                         echo "não remover";;
                 *)
-                        rm "$line";
+                        rm -- "$arquivo";;
         esac
-
-
-done <lista.txt
+done < <(find . -maxdepth 1 ! -type d ! -name '.*' -print0)
